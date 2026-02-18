@@ -388,6 +388,7 @@ nav ul li a:hover::after{
     -webkit-text-fill-color: transparent;
     background-clip: text;
     animation: shimmer 4s linear infinite;
+    margin-bottom: 12px;
 }
 
 .sub-title::after {
@@ -869,6 +870,7 @@ nav .fa-solid{
     }
     .sub-title{
         font-size: 40px;
+        margin-top: 85px;
     }
     .about-col-1, .about-col-2{
         flex-basis: 100%;

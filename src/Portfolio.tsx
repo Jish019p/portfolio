@@ -189,6 +189,7 @@ const Portfolio: React.FC = () => {
             </div>
             <div className="about-col-2">
               <h1 className="sub-title">About me</h1>
+              <br />
               <p>
                 I'm an engineering student at Chamelidevi group of institution Indore, INDIA. As an engineering student, I am deeply committed to mastering the art and science of problem-solving.
                 My academic journey has equipped me with a solid foundation in mathematics, physics, and core engineering principles, which I actively apply to real-world challenges through hands-on projects and internships.
