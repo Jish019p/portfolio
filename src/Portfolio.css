@@ -5,13 +5,225 @@
     font-family: 'popping',sans-serif;
     box-sizing: border-box;
 }
+
+.fa-duotone .fa-solid .fa-bars{
+    display: none;
+}
 html{
     scroll-behavior: smooth;
 }
 
+/* =============== GOD LEVEL ANIMATIONS =============== */
+
+/* Keyframe Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 0 5px #ff004f, 0 0 10px #ff004f, 0 0 15px #ff004f;
+    }
+    50% {
+        box-shadow: 0 0 10px #ff004f, 0 0 20px #ff004f, 0 0 30px #ff004f, 0 0 40px #ff004f;
+    }
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes slideInRotate {
+    from {
+        opacity: 0;
+        transform: translateY(50px) rotate(-10deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes borderGlow {
+    0%, 100% {
+        border-color: #ff004f;
+        box-shadow: 0 0 5px #ff004f;
+    }
+    50% {
+        border-color: #ff6b9d;
+        box-shadow: 0 0 20px #ff004f, 0 0 30px #ff6b9d;
+    }
+}
+
+/* Scroll Reveal Classes */
+.animate-on-scroll {
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.animate-left {
+    opacity: 0;
+    animation: fadeInLeft 1s ease forwards;
+}
+
+.animate-right {
+    opacity: 0;
+    animation: fadeInRight 1s ease forwards;
+}
+
+/* Stagger delay for multiple elements */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* =============== LOADING SCREEN =============== */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #080800, #1a0a0a, #0a0a14);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    animation: fadeOut 0.5s ease 1.5s forwards;
+}
+
+.loader {
+    display: flex;
+    gap: 10px;
+}
+
+.loader span {
+    font-size: 48px;
+    font-weight: bold;
+    color: #ff004f;
+    animation: bounce 1s ease infinite;
+    text-shadow: 0 0 20px rgba(255, 0, 79, 0.8), 0 0 40px rgba(255, 0, 79, 0.4);
+}
+
+.loader span:nth-child(1) { animation-delay: 0s; }
+.loader span:nth-child(2) { animation-delay: 0.1s; }
+.loader span:nth-child(3) { animation-delay: 0.2s; }
+.loader span:nth-child(4) { animation-delay: 0.3s; }
+.loader span:nth-child(5) { animation-delay: 0.4s; }
+.loader span:nth-child(6) { animation-delay: 0.5s; }
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-30px) scale(1.2);
+    }
+}
+
 body{
-    background-color: #080800;
+    background: linear-gradient(-45deg, #080800, #1a0a0a, #0a0a14, #000000);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
     color: white;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 0, 79, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(181, 71, 105, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(255, 107, 157, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
 }
 #header{
     width: 100%;
@@ -21,9 +233,23 @@ body{
     background-position: right;
     background-position-y: 100%;
     background-repeat: no-repeat;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+}
+
+#header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, #080800, transparent);
 }
 .container{
     padding: 10px 10%;
+    position: relative;
+    z-index: 1;
 }
 nav{
     display: flex;
@@ -34,19 +260,40 @@ nav{
 .logo
 {
     width: 140px;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    animation: fadeInLeft 1s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 20px #ff004f);
 }
 
 nav ul li {
     display: inline-block;
     list-style: none;
     margin:10px 17px;
+    animation: fadeInUp 0.8s ease backwards;
 }
+
+nav ul li:nth-child(1) { animation-delay: 0.1s; }
+nav ul li:nth-child(2) { animation-delay: 0.2s; }
+nav ul li:nth-child(3) { animation-delay: 0.3s; }
+nav ul li:nth-child(4) { animation-delay: 0.4s; }
+nav ul li:nth-child(5) { animation-delay: 0.5s; }
 
 nav ul li a {
     color:#fff;
     text-decoration: none;
     font-size: 20px;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ff004f;
+    text-shadow: 0 0 10px rgba(255, 0, 79, 0.5);
+    transform: translateY(-2px);
 }
 nav ul li a::after{
     content:'';
@@ -64,15 +311,31 @@ nav ul li a:hover::after{
 .header-text{
     margin-top: 20%;
     font-size: 30px;
+    animation: fadeInUp 1.2s ease 0.5s backwards;
+}
+
+.header-text p {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(90deg, #fff, #ff004f, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s linear infinite;
 }
 
 .header-text h1{
     font-size: 60px;
     margin-top: 20px;
+    animation: fadeInUp 1.4s ease 0.7s backwards;
 }
 
 .header-text h1 span{
     color: #ff004f;
+    display: inline-block;
+    animation: pulse 2s ease-in-out infinite;
+    text-shadow: 0 0 20px rgba(255, 0, 79, 0.8), 0 0 40px rgba(255, 0, 79, 0.4);
 }
 
 /* ---------------ABOUT----------------- */
@@ -80,6 +343,11 @@ nav ul li a:hover::after{
 #about{
     padding: 80px 0;
     color: #abaaba;
+    position: relative;
+}
+
+#about .container {
+    animation: fadeInUp 1s ease;
 }
 .row{
     display: flex ;
@@ -93,15 +361,44 @@ nav ul li a:hover::after{
 .about-col-1 img{
     width: 100%;
     border-radius: 15px;
+    transition: all 0.6s ease;
+    border: 3px solid transparent;
+    animation: fadeInLeft 1.2s ease, borderGlow 3s ease-in-out infinite;
+}
+
+.about-col-1 img:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 20px 60px rgba(255, 0, 79, 0.4);
+    border-color: #ff004f;
 }
 
 .about-col-2{
     flex-basis: 60%;
+    animation: fadeInRight 1.2s ease;
 }
 .sub-title{
     font-size: 60px ;
     font-weight: 600;
     color: #fff;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(90deg, #fff, #ff004f, #ff6b9d, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+}
+
+.sub-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff004f, transparent);
+    animation: shimmer 2s ease infinite;
 }
 .tab-titles{
     display: flex;
@@ -114,6 +411,13 @@ nav ul li a:hover::after{
     font-weight: 500;
     cursor: pointer;
     position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-link:hover {
+    color: #ff004f;
+    transform: translateY(-3px);
+    text-shadow: 0 0 10px rgba(255, 0, 79, 0.5);
 }
 
 .tab-link::after{
@@ -133,7 +437,15 @@ nav ul li a:hover::after{
 .tab-contents ul li{
     list-style: none;
     margin: 10px;
+    opacity: 0;
+    animation: fadeInLeft 0.6s ease forwards;
 }
+
+.tab-contents.active-tab ul li:nth-child(1) { animation-delay: 0.1s; }
+.tab-contents.active-tab ul li:nth-child(2) { animation-delay: 0.2s; }
+.tab-contents.active-tab ul li:nth-child(3) { animation-delay: 0.3s; }
+.tab-contents.active-tab ul li:nth-child(4) { animation-delay: 0.4s; }
+.tab-contents.active-tab ul li:nth-child(5) { animation-delay: 0.5s; }
 .tab-contents ul li span{
     color: #b54769;
     font-size: 14px;
@@ -163,11 +475,47 @@ nav ul li a:hover::after{
     background: #262626;
     font-weight: 300;
     border-radius: 10px;
-    transition: background 0.5s , transform 0.5s;
+    transition: all 0.5s ease;
+    border: 2px solid transparent;
+    animation: fadeInUp 0.8s ease backwards;
+    position: relative;
+    overflow: hidden;
 }
+
+.service-list div::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 0, 79, 0.1);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.service-list div:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.service-list div:nth-child(1) { animation-delay: 0.1s; }
+.service-list div:nth-child(2) { animation-delay: 0.2s; }
+.service-list div:nth-child(3) { animation-delay: 0.3s; }
 .service-list div i {
     font-size: 50px;
-    margin-bottom: 30px ;
+    margin-bottom: 30px;
+    display: inline-block;
+    transition: all 0.4s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.service-list div:hover i {
+    transform: rotateY(360deg) scale(1.2);
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
 }
 
 .service-list div h2 {
@@ -187,7 +535,9 @@ nav ul li a:hover::after{
 
 .service-list div:hover{
     background-color: #ff004f;
-    transform: translateY(-10px);
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(255, 0, 79, 0.6), 0 0 40px rgba(255, 0, 79, 0.3);
+    border-color: #ff6b9d;
 }
 /* ------------------portfolio---------- */
 #portfolio{
@@ -203,6 +553,17 @@ nav ul li a:hover::after{
     position: relative;
     border-radius: 10px;
     overflow: hidden;
+    animation: fadeInUp 0.8s ease backwards;
+    transition: all 0.4s ease;
+}
+
+.work:nth-child(1) { animation-delay: 0.1s; }
+.work:nth-child(2) { animation-delay: 0.2s; }
+.work:nth-child(3) { animation-delay: 0.3s; }
+
+.work:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 0, 79, 0.4);
 }
 .work img{
     width:100%;
@@ -244,6 +605,13 @@ nav ul li a:hover::after{
     height: 60px;
     border-radius: 50%;
     text-align: center;
+    transition: all 0.3s ease;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.layer a:hover {
+    transform: scale(1.2) rotate(360deg);
+    box-shadow: 0 0 20px #fff, 0 0 40px #fff;
 }
 .layer a i {
     color: #080800;
@@ -264,10 +632,35 @@ nav ul li a:hover::after{
     border-radius: 6px;
     padding: 14px 50px;
     font-weight: 200;
-    transition: background 0.5s;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: #ff004f;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+    z-index: -1;
 }
 .btn:hover{
-    background: #ff004f;
+    background: transparent;
+    border-color: #ff004f;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 0, 79, 0.4), 0 0 20px rgba(255, 0, 79, 0.2);
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 /* ------------CONTACT------- */
@@ -296,11 +689,32 @@ nav ul li a:hover::after{
     font-size: 30px;
     color: #ababab;
     display: inline-block;
-    transition: transform 0.5s;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.social a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 0, 79, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+    z-index: -1;
+}
+
+.social a:hover::after {
+    width: 50px;
+    height: 50px;
 }
 .social a:hover{
     color: #ff004f;
-    transform: translateY(-6px);
+    transform: translateY(-8px) rotate(360deg) scale(1.2);
+    text-shadow: 0 0 15px rgba(255, 0, 79, 0.8);
 }
 .btn.btn2{
     display: inline-block;
@@ -341,16 +755,43 @@ form .btn2{
     cursor: pointer;
     background: #25D366;
     border: none;
-    transition: background 0.3s, transform 0.3s;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
 }
 
 .whatsapp-btn:hover {
     background: #128C7E;
-    transform: translateY(-3px);
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 35px rgba(18, 140, 126, 0.6), 0 0 30px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover::before {
+    width: 300px;
+    height: 300px;
 }
 
 .whatsapp-btn i {
     font-size: 24px;
+    transition: transform 0.4s ease;
+}
+
+.whatsapp-btn:hover i {
+    transform: rotate(360deg) scale(1.2);
 }
 
 .copyright{
@@ -406,12 +847,11 @@ nav .fa-solid{
         background: #ff004f;
         position: fixed;
         top: 0;
-        left: -200px;
+        right: -200px;
         padding-top: 50px;
         width: 200px;
         height: 100vh;
-        transition: left 0.5s;
-        z-index: 1000;
+        transition: right 0.5s;
     }
     nav ul li {
         display: block;
@@ -452,4 +892,46 @@ nav .fa-solid{
     .copyright{
         font-size: 14px;
     }
+}
+
+/* =============== CURSOR EFFECTS =============== */
+.cursor-glow {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 0, 79, 0.3), transparent);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    transition: width 0.3s ease, height 0.3s ease;
+    mix-blend-mode: screen;
+}
+
+.cursor-trail {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff004f;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9998;
+    animation: fadeOut 0.5s ease forwards;
+    box-shadow: 0 0 10px #ff004f;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0);
+    }
+}
+
+/* Hover effect for interactive elements */
+a:hover ~ .cursor-glow,
+button:hover ~ .cursor-glow {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 0, 79, 0.5), transparent);
 }

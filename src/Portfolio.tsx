@@ -1,9 +1,102 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './Portfolio.css';
 
 const Portfolio: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('skills');
   const [isSideMenuOpen, setIsSideMenuOpen] = useState<boolean>(false);
+  const [displayText, setDisplayText] = useState<string>('');
+  const [isTyping, setIsTyping] = useState<boolean>(true);
+  
+  const aboutRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
+  const portfolioRef = useRef<HTMLDivElement>(null);
+  const contactRef = useRef<HTMLDivElement>(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [cursorTrail, setCursorTrail] = useState<Array<{ x: number; y: number; id: number }>>([]);
+  const [scrollY, setScrollY] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Loading screen
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Parallax scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrollY(window.scrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Mouse move effect for cursor glow
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+      
+      // Add trail particle
+      const newParticle = { x: e.clientX, y: e.clientY, id: Date.now() };
+      setCursorTrail(prev => [...prev.slice(-5), newParticle]);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // Typing animation effect
+  useEffect(() => {
+    const text = "JISHAN";
+    let index = 0;
+    
+    const typingInterval = setInterval(() => {
+      if (index < text.length) {
+        setDisplayText(text.substring(0, index + 1));
+        index++;
+      } else {
+        clearInterval(typingInterval);
+        setIsTyping(false);
+      }
+    }, 200);
+
+    return () => clearInterval(typingInterval);
+  }, []);
+
+  // Scroll animation observer
+  useEffect(() => {
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-on-scroll');
+        }
+      });
+    }, observerOptions);
+
+    const refs = [aboutRef, servicesRef, portfolioRef, contactRef];
+    refs.forEach(ref => {
+      if (ref.current) {
+        observer.observe(ref.current);
+      }
+    });
+
+    return () => {
+      refs.forEach(ref => {
+        if (ref.current) {
+          observer.unobserve(ref.current);
+        }
+      });
+    };
+  }, []);
 
   const openTab = (tabName: string) => {
     setActiveTab(tabName);
@@ -26,6 +119,41 @@ const Portfolio: React.FC = () => {
 
   return (
     <div>
+      {/* Loading Screen */}
+      {isLoading && (
+        <div className="loading-screen">
+          <div className="loader">
+            <span>J</span>
+            <span>I</span>
+            <span>S</span>
+            <span>H</span>
+            <span>A</span>
+            <span>N</span>
+          </div>
+        </div>
+      )}
+      
+      {/* Custom Cursor Effect */}
+      <div 
+        className="cursor-glow" 
+        style={{ 
+          left: `${mousePosition.x}px`, 
+          top: `${mousePosition.y}px` 
+        }}
+      />
+      {cursorTrail.map((particle, index) => (
+        <div
+          key={particle.id}
+          className="cursor-trail"
+          style={{
+            left: `${particle.x}px`,
+            top: `${particle.y}px`,
+            opacity: (index + 1) / cursorTrail.length,
+            transform: `scale(${(index + 1) / cursorTrail.length})`
+          }}
+        />
+      ))}
+      
       {/* Header Section */}
       <div id="header">
         <div className="container">
@@ -39,20 +167,24 @@ const Portfolio: React.FC = () => {
               <li><a href="#contact">Contact</a></li>
               <i className="fa-solid fa-circle-xmark" style={{ marginLeft:"30px", left: isSideMenuOpen ? '0' : '-25px' }} onClick={closeMenu}></i>
             </ul>
-            <i className="fa-duotone fa-solid fa-bars" style={{ display: isSideMenuOpen ? 'none' : 'block' }} onClick={openMenu}></i>
+            <i className="fa-duotone fa-solid fa-bars" id='ham' style={{ display: isSideMenuOpen ? 'none' : 'block' }} onClick={openMenu}></i>
           </nav>
           <div className="header-text">
             <p>Mern Stack Developer</p>
-            <h1>I'm <span>JISHAN</span> ANSARI<br /> from INDIA</h1>
+            <h1>I'm <span style={{ 
+              borderRight: isTyping ? '3px solid #ff004f' : 'none',
+              paddingRight: '5px',
+              animation: isTyping ? 'blink 0.7s step-end infinite' : 'none'
+            }}>{displayText}</span> ANSARI<br /> from INDIA</h1>
           </div>
         </div>
       </div>
 
       {/* About Section */}
-      <div id="about">
+      <div id="about" ref={aboutRef}>
         <div className="container">
           <div className="row">
-            <div className="about-col-1">
+            <div className="about-col-1" style={{ transform: `translateY(${scrollY * 0.1}px)` }}>
               <img src="/portfolio/images/Background.jpeg" alt="Profile" />
             </div>
             <div className="about-col-2">
@@ -154,7 +286,7 @@ const Portfolio: React.FC = () => {
       </div>
 
       {/* Services Section */}
-      <div id="services">
+      <div id="services" ref={servicesRef}>
         <div className="container">
           <h1 className="sub-title">My services</h1>
           <div className="service-list">
@@ -179,7 +311,7 @@ const Portfolio: React.FC = () => {
       </div>
 
       {/* Portfolio Section */}
-      <div id="portfolio">
+      <div id="portfolio" ref={portfolioRef}>
         <div className="container">
           <h1 className="sub-title">My Work</h1>
           <div className="work-list">
@@ -212,7 +344,7 @@ const Portfolio: React.FC = () => {
       </div>
 
       {/* Contact Section */}
-      <div id="contact">
+      <div id="contact" ref={contactRef}>
         <div className="row">
           <div className="contact-left">
             <h1 className="sub-title">Contact me</h1>
