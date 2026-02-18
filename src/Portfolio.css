@@ -261,7 +261,7 @@ nav{
 {
     width: 140px;
     transition: transform 0.4s ease, filter 0.4s ease;
-    animation: fadeInLeft 1s ease;
+    animation: fadeInLeft 1s ease forwards;
 }
 
 .logo:hover {
@@ -273,7 +273,7 @@ nav ul li {
     display: inline-block;
     list-style: none;
     margin:10px 17px;
-    animation: fadeInUp 0.8s ease backwards;
+    animation: fadeInUp 0.8s ease both;
 }
 
 nav ul li:nth-child(1) { animation-delay: 0.1s; }
@@ -311,7 +311,7 @@ nav ul li a:hover::after{
 .header-text{
     margin-top: 20%;
     font-size: 30px;
-    animation: fadeInUp 1.2s ease 0.5s backwards;
+    animation: fadeInUp 1.2s ease 0.5s both;
 }
 
 .header-text p {
@@ -328,7 +328,7 @@ nav ul li a:hover::after{
 .header-text h1{
     font-size: 60px;
     margin-top: 20px;
-    animation: fadeInUp 1.4s ease 0.7s backwards;
+    animation: fadeInUp 1.4s ease 0.7s both;
 }
 
 .header-text h1 span{
@@ -347,7 +347,7 @@ nav ul li a:hover::after{
 }
 
 #about .container {
-    animation: fadeInUp 1s ease;
+    animation: fadeInUp 1s ease forwards;
 }
 .row{
     display: flex ;
@@ -374,7 +374,7 @@ nav ul li a:hover::after{
 
 .about-col-2{
     flex-basis: 60%;
-    animation: fadeInRight 1.2s ease;
+    animation: fadeInRight 1.2s ease forwards;
 }
 .sub-title{
     font-size: 60px ;
@@ -478,7 +478,7 @@ nav ul li a:hover::after{
     border-radius: 10px;
     transition: all 0.5s ease;
     border: 2px solid transparent;
-    animation: fadeInUp 0.8s ease backwards;
+    animation: fadeInUp 0.8s ease both;
     position: relative;
     overflow: hidden;
 }
@@ -554,7 +554,7 @@ nav ul li a:hover::after{
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    animation: fadeInUp 0.8s ease backwards;
+    animation: fadeInUp 0.8s ease both;
     transition: all 0.4s ease;
 }
 
