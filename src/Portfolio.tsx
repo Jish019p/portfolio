@@ -1,5 +1,100 @@
 import React, { useState, useEffect, useRef } from 'react';
+import {
+  FaReact,
+  FaDatabase,
+  FaGitAlt,
+  FaGithub,
+  FaAws,
+  FaCloud,
+  FaNpm,
+  FaJsSquare,
+  FaPython,
+  FaCode,
+  FaLock,
+  FaRobot,
+  FaGoogle,
+  FaHtml5,
+  FaCss3Alt,
+  FaTerminal,
+  FaTools,
+  FaBrain,
+  FaShieldAlt,
+  FaLaptopCode
+} from 'react-icons/fa';
+import {
+  SiTypescript,
+  SiTailwindcss,
+  SiVite,
+  SiMongodb,
+  SiMysql,
+  SiExpress,
+  SiLangchain,
+  SiNodedotjs,
+  SiCplusplus
+} from 'react-icons/si';
 import './Portfolio.css';
+
+const techStack = [
+  { name: 'React.js', icon: FaReact, color: '#61DAFB' },
+  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
+  { name: 'TailwindCSS', icon: SiTailwindcss, color: '#06B6D4' },
+  { name: 'Vite', icon: SiVite, color: '#A855F7' },
+  { name: 'JavaScript', icon: FaJsSquare, color: '#F7DF1E' },
+  { name: 'HTML', icon: FaHtml5, color: '#E34F26' },
+  { name: 'CSS', icon: FaCss3Alt, color: '#1572B6' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#68A063' },
+  { name: 'Express.js', icon: SiExpress, color: '#FFFFFF' },
+  { name: 'REST API', icon: FaCode, color: '#8B5CF6' },
+  { name: 'JWT', icon: FaShieldAlt, color: '#F05A28' },
+  { name: 'RBAC', icon: FaLock, color: '#38BDF8' },
+  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+  { name: 'MySQL', icon: SiMysql, color: '#00758F' },
+  { name: 'Python', icon: FaPython, color: '#3776AB' },
+  { name: 'C++', icon: SiCplusplus, color: '#00599C' },
+  { name: 'LangChain', icon: SiLangchain, color: '#6EE7B7' },
+  { name: 'LangGraph', icon: FaRobot, color: '#F59E0B' },
+  { name: 'CrewAI', icon: FaRobot, color: '#10B981' },
+  { name: 'MCP', icon: FaTools, color: '#22C55E' },
+  { name: 'RAG', icon: FaDatabase, color: '#3B82F6' },
+  { name: 'Prompt Engineering', icon: FaTerminal, color: '#F97316' },
+  { name: 'Autonomous AI Agents', icon: FaRobot, color: '#8B5CF6' },
+  { name: 'Google Gemini API', icon: FaGoogle, color: '#4285F4' },
+  { name: 'OpenAI API', icon: FaBrain, color: '#10A37F' },
+  { name: 'Git', icon: FaGitAlt, color: '#F05032' },
+  { name: 'GitHub', icon: FaGithub, color: '#F5F5F5' },
+  { name: 'npm', icon: FaNpm, color: '#CB3837' },
+  { name: 'VS Code', icon: FaLaptopCode, color: '#007ACC' },
+  { name: 'GitHub Copilot', icon: FaGithub, color: '#A78BFA' },
+  { name: 'Vercel', icon: FaCloud, color: '#FFFFFF' },
+  { name: 'AWS', icon: FaAws, color: '#FF9900' }
+];
+
+const projectCards = [
+  {
+    title: 'Aaradhya Dharma',
+    type: 'E-Commerce',
+    description: 'My Initial Project of E-commerce website with Python Full Stack Development',
+    accent: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
+    icon: '🛒',
+    link: 'https://github.com/Jish019p/aaradhyadharma'
+  },
+  {
+    title: 'HealthFrigma',
+    type: 'Health Tech',
+    description: 'A platform of Gym, HealthCares, and Nutrients for maintaining clients with user-friendly outcomes.',
+    accent: 'linear-gradient(135deg, #34d399 0%, #14b8a6 100%)',
+    icon: '💪',
+    link: 'https://github.com/Jish019p/minor-fitness'
+  },
+  {
+    title: 'Ec-producerent',
+    type: 'Marketplace',
+    description: 'An e-commerce platform designed to connect producers and consumers efficiently using React + TypeScript + Node.js.',
+    accent: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
+    icon: '📦',
+    link: '#'
+  }
+];
 
 const Portfolio: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('skills');
@@ -8,7 +103,6 @@ const Portfolio: React.FC = () => {
   const [isTyping, setIsTyping] = useState<boolean>(true);
   
   const aboutRef = useRef<HTMLDivElement>(null);
-  const servicesRef = useRef<HTMLDivElement>(null);
   const portfolioRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -82,7 +176,7 @@ const Portfolio: React.FC = () => {
       });
     }, observerOptions);
 
-    const refs = [aboutRef, servicesRef, portfolioRef, contactRef];
+    const refs = [aboutRef, portfolioRef, contactRef];
     refs.forEach(ref => {
       if (ref.current) {
         observer.observe(ref.current);
@@ -162,7 +256,6 @@ const Portfolio: React.FC = () => {
             <ul id="sidemenu" style={{ left: isSideMenuOpen ? '0' : '-200px' }}>
               <li><a href="#header">Home</a></li>
               <li><a href="#about">About</a></li>
-              <li><a href="#services">Services</a></li>
               <li><a href="#portfolio">Projects</a></li>
               <li><a href="#contact">Contact</a></li>
               <i className="fa-solid fa-circle-xmark" style={{ marginLeft:"30px", left: isSideMenuOpen ? '0' : '-25px' }} onClick={closeMenu}></i>
@@ -189,7 +282,6 @@ const Portfolio: React.FC = () => {
             </div>
             <div className="about-col-2">
               <h1 className="sub-title">About me</h1>
-              <br />
               <p>
                 I'm an engineering student at Chamelidevi group of institution Indore, INDIA. As an engineering student, I am deeply committed to mastering the art and science of problem-solving.
                 My academic journey has equipped me with a solid foundation in mathematics, physics, and core engineering principles, which I actively apply to real-world challenges through hands-on projects and internships.
@@ -286,27 +378,32 @@ const Portfolio: React.FC = () => {
         </div>
       </div>
 
-      {/* Services Section */}
-      <div id="services" ref={servicesRef}>
+      {/* Tech Stack Section */}
+      <div id="tech-stack" className="tech-stack-section">
         <div className="container">
-          <h1 className="sub-title">My services</h1>
-          <div className="service-list">
-            <div>
-              <i className="fa-solid fa-web-awesome"></i>
-              <h2>Mern Stack Development</h2>
-              <p>
-                I design user-friendly interfaces, ensuring a smooth and engaging user experience in digital products using techs like HTML, CSS, Javascript and react.js + typescript, node.js, express.js, mongodb.
-              </p>
-              <a href="https://github.com/Jish019p">Check Projects</a>
-            </div>
-            <div>
-              <i className="fa-brands fa-app-store"></i>
-              <h2>Full Stack Development</h2>
-              <p>
-                builds and maintains web applications using frameworks like Django and Flask, focusing on backend development, database management, and API integration
-              </p>
-              <a href="https://github.com/Jish019p">check Projects</a>
-            </div>
+          <h1 className="sub-title">Tech Stack</h1>
+          <div className="tech-stack-all">
+            {techStack.map((tech) => {
+              const Icon = tech.icon;
+              return (
+                <button
+                  key={tech.name}
+                  type="button"
+                  className="tech-item"
+                  aria-label={tech.name}
+                  style={{
+                    ['--tech-color' as any]: tech.color,
+                    borderColor: `${tech.color}66`,
+                    boxShadow: `0 0 0 1px ${tech.color}22`
+                  }}
+                >
+                  <div className="tech-icon-wrap">
+                    <Icon className="tech-icon" />
+                  </div>
+                  <span>{tech.name}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -316,30 +413,24 @@ const Portfolio: React.FC = () => {
         <div className="container">
           <h1 className="sub-title">My Work</h1>
           <div className="work-list">
-            <div className="work">
-              <img src="/portfolio/images/work-1.png" alt="Work 1" />
-              <div className="layer">
-                <h3>Aaradhya Dharma</h3>
-                <p>My Initial Project of E-commerce website with Python Full Stacj Development</p>
-                <a href="https://github.com/Jish019p/aaradhyadharma"><i className="fa-solid fa-up-right-from-square"></i></a>
+            {projectCards.map((project) => (
+              <div key={project.title} className="work">
+                <div className="project-visual" style={{ background: project.accent }}>
+                  <div className="project-tag">{project.type}</div>
+                  <div className="project-icon">{project.icon}</div>
+                  <div className="project-shapes">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+                <div className="layer">
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <a href={project.link} target={project.link.startsWith('http') ? '_blank' : undefined} rel={project.link.startsWith('http') ? 'noreferrer' : undefined}><i className="fa-solid fa-up-right-from-square"></i></a>
+                </div>
               </div>
-            </div>
-            <div className="work">
-              <img src="/portfolio/images/work-2.png" alt="Work 2" />
-              <div className="layer">
-                <h3>HealthFrigma</h3>
-                <p>A platform of Gym , HealthCares , And Nutrients For maintaining their clients and User Friendly outcomes.</p>
-                <a href="https://github.com/Jish019p/minor-fitness"><i className="fa-solid fa-up-right-from-square"></i></a>
-              </div>
-            </div>
-            <div className="work">
-              <img src="/portfolio/images/work-3.png" alt="Work 3" />
-              <div className="layer">
-                <h3>Ec-producerent</h3>
-                <p>An e-commerce platform designed to connect producers and consumers efficiently. With multiple management works as their Business Requires with React+typescript and Node.js Techs.</p>
-                <a href="#"><i className="fa-solid fa-up-right-from-square"></i></a>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
