@@ -1,478 +1,205 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
-  FaReact,
-  FaDatabase,
-  FaGitAlt,
-  FaGithub,
-  FaAws,
-  FaCloud,
-  FaNpm,
-  FaJsSquare,
-  FaPython,
-  FaCode,
-  FaLock,
-  FaRobot,
-  FaGoogle,
-  FaHtml5,
-  FaCss3Alt,
-  FaTerminal,
-  FaTools,
-  FaBrain,
-  FaShieldAlt,
-  FaLaptopCode
-} from 'react-icons/fa';
+  FaArrowDown, FaArrowRight, FaArrowUpRightFromSquare, FaBars, FaBrain,
+  FaDatabase, FaGithub, FaLinkedin, FaNetworkWired,
+  FaRobot, FaServer, FaShieldHalved, FaXmark,
+} from 'react-icons/fa6';
 import {
-  SiTypescript,
-  SiTailwindcss,
-  SiVite,
-  SiMongodb,
-  SiMysql,
-  SiExpress,
-  SiLangchain,
-  SiNodedotjs,
-  SiCplusplus
+  SiFastapi, SiPython, SiPostgresql, SiRabbitmq, SiReact, SiTypescript,
+  SiNodedotjs, SiMongodb, SiNeo4J, SiOpensearch, SiLangchain,
+  SiGooglecloud, SiTailwindcss,
 } from 'react-icons/si';
 import './Portfolio.css';
 
-const techStack = [
-  { name: 'React.js', icon: FaReact, color: '#61DAFB' },
-  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-  { name: 'TailwindCSS', icon: SiTailwindcss, color: '#06B6D4' },
-  { name: 'Vite', icon: SiVite, color: '#A855F7' },
-  { name: 'JavaScript', icon: FaJsSquare, color: '#F7DF1E' },
-  { name: 'HTML', icon: FaHtml5, color: '#E34F26' },
-  { name: 'CSS', icon: FaCss3Alt, color: '#1572B6' },
-  { name: 'Node.js', icon: SiNodedotjs, color: '#68A063' },
-  { name: 'Express.js', icon: SiExpress, color: '#FFFFFF' },
-  { name: 'REST API', icon: FaCode, color: '#8B5CF6' },
-  { name: 'JWT', icon: FaShieldAlt, color: '#F05A28' },
-  { name: 'RBAC', icon: FaLock, color: '#38BDF8' },
-  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-  { name: 'MySQL', icon: SiMysql, color: '#00758F' },
-  { name: 'Python', icon: FaPython, color: '#3776AB' },
-  { name: 'C++', icon: SiCplusplus, color: '#00599C' },
-  { name: 'LangChain', icon: SiLangchain, color: '#6EE7B7' },
-  { name: 'LangGraph', icon: FaRobot, color: '#F59E0B' },
-  { name: 'CrewAI', icon: FaRobot, color: '#10B981' },
-  { name: 'MCP', icon: FaTools, color: '#22C55E' },
-  { name: 'RAG', icon: FaDatabase, color: '#3B82F6' },
-  { name: 'Prompt Engineering', icon: FaTerminal, color: '#F97316' },
-  { name: 'Autonomous AI Agents', icon: FaRobot, color: '#8B5CF6' },
-  { name: 'Google Gemini API', icon: FaGoogle, color: '#4285F4' },
-  { name: 'OpenAI API', icon: FaBrain, color: '#10A37F' },
-  { name: 'Git', icon: FaGitAlt, color: '#F05032' },
-  { name: 'GitHub', icon: FaGithub, color: '#F5F5F5' },
-  { name: 'npm', icon: FaNpm, color: '#CB3837' },
-  { name: 'VS Code', icon: FaLaptopCode, color: '#007ACC' },
-  { name: 'GitHub Copilot', icon: FaGithub, color: '#A78BFA' },
-  { name: 'Vercel', icon: FaCloud, color: '#FFFFFF' },
-  { name: 'AWS', icon: FaAws, color: '#FF9900' }
+const skills = [
+  { name: 'Python', icon: SiPython, group: 'LANGUAGE' },
+  { name: 'FastAPI', icon: SiFastapi, group: 'BACKEND' },
+  { name: 'Async SQLAlchemy', icon: FaDatabase, group: 'DATA' },
+  { name: 'PostgreSQL', icon: SiPostgresql, group: 'DATA' },
+  { name: 'OpenSearch', icon: SiOpensearch, group: 'SEARCH' },
+  { name: 'Neo4j', icon: SiNeo4J, group: 'GRAPH' },
+  { name: 'RabbitMQ', icon: SiRabbitmq, group: 'SYSTEMS' },
+  { name: 'LangGraph', icon: FaNetworkWired, group: 'AGENTIC AI' },
+  { name: 'LangChain', icon: SiLangchain, group: 'AGENTIC AI' },
+  { name: 'MCP', icon: FaRobot, group: 'AGENTIC AI' },
+  { name: 'Google Gemini API', icon: SiGooglecloud, group: 'LLM' },
+  { name: 'Node.js', icon: SiNodedotjs, group: 'BACKEND' },
+  { name: 'React', icon: SiReact, group: 'FRONTEND' },
+  { name: 'TypeScript', icon: SiTypescript, group: 'LANGUAGE' },
+  { name: 'MongoDB', icon: SiMongodb, group: 'DATA' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, group: 'FRONTEND' },
 ];
 
-const projectCards = [
+const experience = [
   {
-    title: 'Aaradhya Dharma',
-    type: 'E-Commerce',
-    description: 'My Initial Project of E-commerce website with Python Full Stack Development',
-    accent: 'linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%)',
-    icon: '🛒',
-    link: 'https://github.com/Jish019p/aaradhyadharma'
+    date: 'BACKEND ENGINEERING',
+    title: 'OSINT & Digital Investigation Platform',
+    text: 'Built FastAPI service modules spanning case management, PII profiling, face search, deepfake detection and trend monitoring.',
+    tags: ['Python', 'FastAPI', 'Async SQLAlchemy'],
   },
   {
-    title: 'HealthFrigma',
-    type: 'Health Tech',
-    description: 'A platform of Gym, HealthCares, and Nutrients for maintaining clients with user-friendly outcomes.',
-    accent: 'linear-gradient(135deg, #34d399 0%, #14b8a6 100%)',
-    icon: '💪',
-    link: 'https://github.com/Jish019p/minor-fitness'
+    date: 'DATA SYSTEMS',
+    title: 'Multi-store investigation workflows',
+    text: 'Connected PostgreSQL, OpenSearch and Neo4j for case records, social-content search and graph-based relationship mapping.',
+    tags: ['PostgreSQL', 'OpenSearch', 'Neo4j'],
   },
   {
-    title: 'Ec-producerent',
-    type: 'Marketplace',
-    description: 'An e-commerce platform designed to connect producers and consumers efficiently using React + TypeScript + Node.js.',
-    accent: 'linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)',
-    icon: '📦',
-    link: '#'
-  }
+    date: 'AUTOMATION & SECURITY',
+    title: 'Reliable, secured operations',
+    text: 'Implemented JWT and database-driven RBAC, scheduled background monitoring with RabbitMQ, and generated structured intelligence reports.',
+    tags: ['JWT / RBAC', 'RabbitMQ', 'APScheduler'],
+  },
+];
+
+const projects = [
+  {
+    id: '01', title: 'BlackHole', kind: 'AI × CYBERSECURITY',
+    description: 'An AI-powered security platform that brings threat signals together with context-aware analysis for phishing, malicious URLs and anomalies.',
+    stack: 'Gemini API · Python · React · Node.js · MongoDB',
+    icon: FaShieldHalved, href: 'https://github.com/Jish019p',
+  },
+  {
+    id: '02', title: 'Investigation Intelligence', kind: 'BACKEND × DATA SYSTEMS',
+    description: 'A service architecture for digital investigations, joining case workflows, searchable social signals, relationship graphs and automated reporting.',
+    stack: 'FastAPI · PostgreSQL · OpenSearch · Neo4j · RabbitMQ',
+    icon: FaNetworkWired, href: 'https://github.com/Jish019p',
+  },
 ];
 
 const Portfolio: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('skills');
-  const [isSideMenuOpen, setIsSideMenuOpen] = useState<boolean>(false);
-  const [displayText, setDisplayText] = useState<string>('');
-  const [isTyping, setIsTyping] = useState<boolean>(true);
-  
-  const aboutRef = useRef<HTMLDivElement>(null);
-  const portfolioRef = useRef<HTMLDivElement>(null);
-  const contactRef = useRef<HTMLDivElement>(null);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [cursorTrail, setCursorTrail] = useState<Array<{ x: number; y: number; id: number }>>([]);
-  const [scrollY, setScrollY] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
 
-  // Loading screen
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
+    const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (!('IntersectionObserver' in window)) return;
 
-    return () => clearTimeout(timer);
-  }, []);
-
-  // Parallax scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Mouse move effect for cursor glow
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      
-      // Add trail particle
-      const newParticle = { x: e.clientX, y: e.clientY, id: Date.now() };
-      setCursorTrail(prev => [...prev.slice(-5), newParticle]);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  // Typing animation effect
-  useEffect(() => {
-    const text = "JISHAN";
-    let index = 0;
-    
-    const typingInterval = setInterval(() => {
-      if (index < text.length) {
-        setDisplayText(text.substring(0, index + 1));
-        index++;
-      } else {
-        clearInterval(typingInterval);
-        setIsTyping(false);
-      }
-    }, 200);
-
-    return () => clearInterval(typingInterval);
-  }, []);
-
-  // Scroll animation observer
-  useEffect(() => {
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -100px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
+    document.documentElement.classList.add('motion-ready');
+    const observer = new IntersectionObserver((entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('animate-on-scroll');
+          entry.target.classList.add('is-visible');
+          currentObserver.unobserve(entry.target);
         }
       });
-    }, observerOptions);
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
 
-    const refs = [aboutRef, portfolioRef, contactRef];
-    refs.forEach(ref => {
-      if (ref.current) {
-        observer.observe(ref.current);
-      }
-    });
-
+    targets.forEach((target) => observer.observe(target));
     return () => {
-      refs.forEach(ref => {
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      });
+      observer.disconnect();
+      document.documentElement.classList.remove('motion-ready');
     };
   }, []);
 
-  const openTab = (tabName: string) => {
-    setActiveTab(tabName);
-  };
-
-  const openMenu = () => {
-    setIsSideMenuOpen(true);
-  };
-
-  const closeMenu = () => {
-    setIsSideMenuOpen(false);
-  };
-
-  const handleWhatsAppMessage = () => {
-    const phoneNumber = '916264697646'; // Your phone number without + or spaces
-    const message = 'Hello! I would like to get in touch with you.';
-    const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(whatsappURL, '_blank');
-  };
-
   return (
-    <div>
-      {/* Loading Screen */}
-      {isLoading && (
-        <div className="loading-screen">
-          <div className="loader">
-            <span>J</span>
-            <span>I</span>
-            <span>S</span>
-            <span>H</span>
-            <span>A</span>
-            <span>N</span>
-          </div>
-        </div>
-      )}
-      
-      {/* Custom Cursor Effect */}
-      <div 
-        className="cursor-glow" 
-        style={{ 
-          left: `${mousePosition.x}px`, 
-          top: `${mousePosition.y}px` 
-        }}
-      />
-      {cursorTrail.map((particle, index) => (
-        <div
-          key={particle.id}
-          className="cursor-trail"
-          style={{
-            left: `${particle.x}px`,
-            top: `${particle.y}px`,
-            opacity: (index + 1) / cursorTrail.length,
-            transform: `scale(${(index + 1) / cursorTrail.length})`
-          }}
-        />
-      ))}
-      
-      {/* Header Section */}
-      <div id="header">
-        <div className="container">
-          <nav>
-            <img src="/portfolio/images/logos.png" className="logo" alt="Logo" />
-            <ul id="sidemenu" style={{ left: isSideMenuOpen ? '0' : '-200px' }}>
-              <li><a href="#header">Home</a></li>
-              <li><a href="#about">About</a></li>
-              <li><a href="#portfolio">Projects</a></li>
-              <li><a href="#contact">Contact</a></li>
-              <i className="fa-solid fa-circle-xmark" style={{ marginLeft:"30px", left: isSideMenuOpen ? '0' : '-25px' }} onClick={closeMenu}></i>
-            </ul>
-            <i className="fa-duotone fa-solid fa-bars" id='ham' style={{ display: isSideMenuOpen ? 'none' : 'block' }} onClick={openMenu}></i>
-          </nav>
-          <div className="header-text">
-            <p>Mern Stack Developer</p>
-            <h1>I'm <span style={{ 
-              borderRight: isTyping ? '3px solid #ff004f' : 'none',
-              paddingRight: '5px',
-              animation: isTyping ? 'blink 0.7s step-end infinite' : 'none'
-            }}>{displayText}</span> ANSARI<br /> from INDIA</h1>
-          </div>
-        </div>
-      </div>
+    <main>
+      <header className="site-header">
+        <a className="wordmark" href="#home" aria-label="Jishan Ansari home"><span>J</span><i>.</i>ANSARI</a>
+        <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? <FaXmark /> : <FaBars />}
+        </button>
+        <nav className={menuOpen ? 'navigation navigation-open' : 'navigation'} aria-label="Main navigation">
+          <a href="#work" onClick={closeMenu}>Selected work</a>
+          <a href="#stack" onClick={closeMenu}>Tech stack</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <FaArrowUpRightFromSquare /></a>
+        </nav>
+      </header>
 
-      {/* About Section */}
-      <div id="about" ref={aboutRef}>
-        <div className="container">
-          <div className="row">
-            <div className="about-col-1" style={{ transform: `translateY(${scrollY * 0.1}px)` }}>
-              <img src="/portfolio/images/Background.jpeg" alt="Profile" />
-            </div>
-            <div className="about-col-2">
-              <h1 className="sub-title">About me</h1>
-              <p>
-                I'm an engineering student at Chamelidevi group of institution Indore, INDIA. As an engineering student, I am deeply committed to mastering the art and science of problem-solving.
-                My academic journey has equipped me with a solid foundation in mathematics, physics, and core engineering principles, which I actively apply to real-world challenges through hands-on projects and internships.
-                I thrive in collaborative environments, where my teamwork and communication skills come to the forefront. I'm also passionate about staying updated with the latest technological advancements and continuously seek opportunities to expand my knowledge. My ultimate goal is to leverage my engineering expertise to innovate and contribute meaningfully to the field.
-              </p>
-              <div className="tab-titles">
-                <p 
-                  className={`tab-link ${activeTab === 'skills' ? 'active-link' : ''}`} 
-                  onClick={() => openTab('skills')}
-                >
-                  Skills
-                </p>
-                <p 
-                  className={`tab-link ${activeTab === 'experience' ? 'active-link' : ''}`} 
-                  onClick={() => openTab('experience')}
-                >
-                  Experience
-                </p>
-                <p 
-                  className={`tab-link ${activeTab === 'education' ? 'active-link' : ''}`} 
-                  onClick={() => openTab('education')}
-                >
-                  Education
-                </p>
-              </div>
-              <div className={`tab-contents ${activeTab === 'skills' ? 'active-tab' : ''}`} id="skills">
-                <ul>
-                  <li>
-                    <span>Full Stack</span><br />
-                    I'm a python web developer builds and maintains web applications using frameworks like Django and Flask, focusing on backend development, database management, and API integration
-                  </li>
-                  <li>
-                    <span>Mern Stack </span><br />
-                    I design user-friendly interfaces, ensuring a smooth and engaging user experience in digital products using techs like HTML, CSS, Javascript and react.js
-                  </li>
-                </ul>
-              </div>
-              <div className={`tab-contents ${activeTab === 'experience' ? 'active-tab' : ''}`} id="experience">
-                <ul>
-                  <li>
-                    <span>HACKATHONS & Clubs (2022-now)</span><br />
-                    <li>
-                        <span>Kriyeta 2.0</span>
-                        <br />
-                        Participated in Kriyeta 2.0 Hackathon and developed a project on smart attendance system using facial recognition technology.
-                    </li>
-                    <li>
-                        <span>Hackwave 1.0 & 2.0</span>
-                        <br />
-                        Participated in Hackwave 1.0 & 2.0 Hackathon and developed projects on web applications focusing on social good and community engagement.
-                    </li>
-                    <li>
-                        <span>EDS CDGI Chapter</span> <br />
-                        Active member of EDS CDGI Chapter, participating in coding challenges and contributing to the coding community within the institution.
-                    </li>
-                  </li>
-                  <li>
-                    <span>Internships (2022-now)</span><br />
-                    <li>
-                        <span>Next Web Works</span> <br />
-                        I have worked as Frontend Intern Learnig React.js and Express.js for 3 months.
-                    </li>
-                    <li>
-                        <span>Smartnex.in</span> <br />
-                        I have worked as a Mern Stack Developer Intern Building web applications using node.js and React.js for 3 months.
-                    </li>
-                  </li>
-                </ul>
-              </div>
-              <div className={`tab-contents ${activeTab === 'education' ? 'active-tab' : ''}`} id="education">
-                <ul>
-                  <li>
-                    <span>SCHOOL</span><br />
-                    <li>
-                        <span>High School</span><br />
-                        I completed my high school from Master Mind Academy Sr. Sec. School, Madhya Pradesh, INDIA with <span>93%</span> in 2020.
-                    </li>
-                    <li>
-                        <span>Higher Secondary School</span><br />
-                        I completed my higher secondary school from Master Mind Academy Sr. Sec. School, Madhya Pradesh, INDIA with <span>91%</span> in 2022.
-                    </li>
-                  </li>
-                  <li>
-                    <span>Under Graduation</span><br />
-                    <li>
-                        <span>Bachelor of Technology</span><br />
-                        Currently pursuing B.Tech in Computer Science Engineering from Chamelidevi Group of Institutions, Indore, Madhya Pradesh, INDIA with a current CGPA of <span>7.87</span>.
-                    </li>
-                  </li>
-                </ul>
-              </div>
-            </div>
+      <section className="hero" id="home">
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-copy" data-reveal="up">
+          <p className="eyebrow"><span className="status-dot" /> PYTHON BACKEND ENGINEER <span className="eyebrow-divider">/</span> AGENTIC AI</p>
+          <h1>Systems that<br />think<span className="accent">.</span><br /><span className="outline-text">Services that scale.</span></h1>
+          <p className="hero-intro">I’m <strong>Jishan Ansari</strong> — building dependable backend systems and exploring what autonomous AI can do with them.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#work">Explore my work <FaArrowDown /></a>
+            <a className="text-link" href="mailto:099jishanbusiness@gmail.com">Start a conversation <FaArrowUpRightFromSquare /></a>
           </div>
+          <div className="hero-meta"><span>INDORE, INDIA</span><span>OPEN TO OPPORTUNITIES</span></div>
         </div>
-      </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit orbit-three" />
+          <div className="core"><FaBrain /><span>INTELLIGENCE<br />IN MOTION</span></div>
+          <div className="orbit-node node-api"><FaServer /><span>API</span></div>
+          <div className="orbit-node node-data"><FaDatabase /><span>DATA</span></div>
+          <div className="orbit-node node-agent"><FaRobot /><span>AGENT</span></div>
+          <div className="art-coordinate">22.7196° N<br />75.8577° E</div>
+          <div className="art-index">FIG. 01 — SYSTEM MAP</div>
+        </div>
+        <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><FaArrowDown /></a>
+      </section>
 
-      {/* Tech Stack Section */}
-      <div id="tech-stack" className="tech-stack-section">
-        <div className="container">
-          <h1 className="sub-title">Tech Stack</h1>
-          <div className="tech-stack-all">
-            {techStack.map((tech) => {
-              const Icon = tech.icon;
-              return (
-                <button
-                  key={tech.name}
-                  type="button"
-                  className="tech-item"
-                  aria-label={tech.name}
-                  style={{
-                    ['--tech-color' as any]: tech.color,
-                    borderColor: `${tech.color}66`,
-                    boxShadow: `0 0 0 1px ${tech.color}22`
-                  }}
-                >
-                  <div className="tech-icon-wrap">
-                    <Icon className="tech-icon" />
-                  </div>
-                  <span>{tech.name}</span>
-                </button>
-              );
-            })}
+      <section className="intro-band" id="about" data-reveal="up">
+        <div className="section-kicker"><span>01</span><span>THE ENGINEER</span></div>
+        <div className="intro-content">
+          <h2>Engineering the <span className="accent">plumbing</span><br />behind intelligent products.</h2>
+          <div className="intro-detail">
+            <p>I work across backend services, data systems and AI workflows—turning complex requirements into useful, reliable software. My recent work spans OSINT and digital investigation tools, from secure APIs to background orchestration and automated reporting.</p>
+            <a href="#experience" className="text-link">A little more about me <FaArrowRight /></a>
           </div>
         </div>
-      </div>
+        <div className="metrics-row">
+          <div><strong>01</strong><span>END-TO-END<br />SERVICE OWNERSHIP</span></div>
+          <div><strong>03</strong><span>CONNECTED<br />DATA STORES</span></div>
+          <div><strong>AI<span className="accent">+</span></strong><span>AGENTIC<br />WORKFLOWS</span></div>
+          <div><strong>’26</strong><span>BACHELOR’S<br />COMPLETION YEAR</span></div>
+        </div>
+      </section>
 
-      {/* Portfolio Section */}
-      <div id="portfolio" ref={portfolioRef}>
-        <div className="container">
-          <h1 className="sub-title">My Work</h1>
-          <div className="work-list">
-            {projectCards.map((project) => (
-              <div key={project.title} className="work">
-                <div className="project-visual" style={{ background: project.accent }}>
-                  <div className="project-tag">{project.type}</div>
-                  <div className="project-icon">{project.icon}</div>
-                  <div className="project-shapes">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-                <div className="layer">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <a href={project.link} target={project.link.startsWith('http') ? '_blank' : undefined} rel={project.link.startsWith('http') ? 'noreferrer' : undefined}><i className="fa-solid fa-up-right-from-square"></i></a>
-                </div>
-              </div>
-            ))}
-          </div>
+      <section className="experience-section" id="experience">
+        <div className="section-heading">
+          <div className="section-kicker"><span>02</span><span>WHAT I BUILD</span></div>
+          <h2>From request<br />to <span className="accent">reliable result.</span></h2>
+          <p>Backend engineering across the full path: secure access, useful data, dependable jobs and clear outputs.</p>
         </div>
-      </div>
+        <div className="experience-list" data-reveal="up">
+          {experience.map((item, index) => <article className="experience-item" key={item.title} style={{ '--reveal-index': index } as React.CSSProperties}>
+            <div className="experience-date">{item.date}</div>
+            <div className="experience-body"><h3>{item.title}</h3><p>{item.text}</p><div className="tag-row">{item.tags.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div></div>
+            <FaArrowUpRightFromSquare className="experience-arrow" />
+          </article>)}
+        </div>
+      </section>
 
-      {/* Contact Section */}
-      <div id="contact" ref={contactRef}>
-        <div className="row">
-          <div className="contact-left">
-            <h1 className="sub-title">Contact me</h1>
-            <p>
-              <i className="fa-solid fa-message"></i>
-              jishanbusiness099@gmail.com
-            </p>
-            <p>
-              <i className="fa-solid fa-phone"></i>
-              +916264697646
-            </p>
-            <div className="social">
-             
-              <a href=" https://x.com/ANSARIXjishan?t=WkxnCvWCr_i5wC4q5URU7A&s=08"><i className="fa-brands fa-twitter"></i></a>
-              <a href="https://www.instagram.com/jish.01?igsh=MnoxbG1lMmdpYTR3"><i className="fa-brands fa-instagram"></i></a>
-              <a href="https://www.linkedin.com/in/jishan-ansari-74363a280"><i className="fa-brands fa-linkedin"></i></a>
-              
-            </div>
-            <a href="images/jishan's resume.pdf" download className="btn btn2">
-              Download CV
-            </a>
-          </div>
-          <div className="contact-right">
-            <button onClick={handleWhatsAppMessage} className="btn btn2 whatsapp-btn">
-              <i className="fa-brands fa-whatsapp"></i> Message on WhatsApp
-            </button>
-            <p style={{ marginTop: '20px', color: '#ababab' }}>
-              Click the button above to send me a message directly on WhatsApp!
-            </p>
-          </div>
+      <section className="work-section" id="work">
+        <div className="work-heading"><div><div className="section-kicker"><span>03</span><span>SELECTED WORK</span></div><h2>Built for the<br /><span className="accent">real world.</span></h2></div><p>Applied AI, security and backend systems.<br />A closer look at what I’ve been building.</p></div>
+        <div className="project-grid">
+          {projects.map(project => {
+            const Icon = project.icon;
+            return <article className="project-card" key={project.id} data-reveal="up" style={{ '--reveal-index': Number(project.id) - 1 } as React.CSSProperties}>
+              <div className="project-visual"><div className="project-visual-grid" /><span className="project-number">{project.id} / PROJECT</span><Icon className="project-main-icon" /><div className="project-visual-label">{project.kind}</div><div className="visual-scanline" /></div>
+              <div className="project-info"><div className="project-info-heading"><div><span className="project-kind">{project.kind}</span><h3>{project.title}</h3></div><a href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><FaArrowUpRightFromSquare /></a></div><p>{project.description}</p><div className="project-stack">{project.stack}</div></div>
+            </article>;
+          })}
         </div>
-        <div className="copyright">
-          2023 @ jishan <i className="fa-solid fa-heart"></i> copyright
-        </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="stack-section" id="stack">
+        <div className="stack-heading"><div className="section-kicker"><span>04</span><span>TOOLS OF THE TRADE</span></div><h2>The stack behind<br /><span className="accent">the systems.</span></h2></div>
+        <div className="skills-grid">{skills.map((skill, index) => { const Icon = skill.icon; return <div className="skill-card" key={skill.name} data-reveal="up" style={{ '--reveal-index': index % 8 } as React.CSSProperties}><span className="skill-group">{skill.group}</span><Icon className="skill-icon" /><span className="skill-name">{skill.name}</span></div>; })}</div>
+      </section>
+
+      <section className="recognition-section">
+        <div className="section-kicker"><span>05</span><span>BEYOND THE BUILD</span></div>
+        <div className="recognition-content" data-reveal="up"><h2>Good engineering<br />is also <span className="accent">a team sport.</span></h2><div className="recognition-list">
+          <div><span>01</span><p><strong>Core Team · Tech</strong><br />Echelon Dev Society, CDGI <em>2025—2026</em></p></div>
+          <div><span>02</span><p><strong>Community builder</strong><br />Organized 4 events, 2+ workshops and 2 hackathons</p></div>
+          <div><span>03</span><p><strong>Research · Information Security</strong><br />Paper under review at Springer Nature (SCI)</p></div>
+          <div><span>04</span><p><strong>Full Stack Development</strong><br />Coursera certificate · MERN freelance work</p></div>
+        </div></div>
+      </section>
+
+      <footer className="contact-section" id="contact">
+        <div className="section-kicker"><span>06</span><span>HAVE A GOOD PROBLEM?</span></div>
+        <div className="contact-content"><h2>Let’s build<br />something <span className="accent">that matters.</span></h2><a className="contact-email" href="mailto:099jishanbusiness@gmail.com">099jishanbusiness@gmail.com <FaArrowUpRightFromSquare /></a><div className="contact-actions">
+          <a className="button button-primary" href="mailto:099jishanbusiness@gmail.com">Get in touch <FaArrowRight /></a>
+          <a className="social-link" href="https://github.com/Jish019p" target="_blank" rel="noreferrer"><FaGithub /> GitHub</a>
+          <a className="social-link" href="https://www.linkedin.com/in/jishan-ansari-74363a280" target="_blank" rel="noreferrer"><FaLinkedin /> LinkedIn</a>
+        </div></div>
+        <div className="footer-bottom"><a className="wordmark" href="#home"><span>J</span><i>.</i>ANSARI</a><span>BUILT WITH INTENTION · INDORE, INDIA</span><a href="#home" className="back-top">BACK TO TOP ↑</a><span>© 2026 JISHAN ANSARI</span></div>
+      </footer>
+    </main>
   );
 };
 

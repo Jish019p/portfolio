@@ -1,13 +1,2 @@
-/* Reset and base styles - minimal to not interfere with Portfolio.css */
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* Global typography and color are defined in Portfolio.css. */
+* { box-sizing: border-box; }
